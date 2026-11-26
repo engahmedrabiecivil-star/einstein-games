@@ -109,6 +109,19 @@ h1,b,.opt,.btn,.pn{font-weight:800}
 .pin{position:absolute;top:-8px;left:50%;width:14px;height:14px;border-radius:50%;background:#e5484d;box-shadow:0 2px 3px #0008}
 .sticky{background:#fff08a;color:#3a3010;font-size:13px;line-height:1.5;padding:7px;margin-top:4px;min-height:54px;display:flex;align-items:center;justify-content:center;transform:rotate(1.5deg)}
 .pol{font-family:inherit}
+/* home screen: big cards that fill the screen */
+body:not(.playing) #app{max-width:1100px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+body:not(.playing) h1{font-size:clamp(28px,6.5vmin,56px)}
+body:not(.playing) .avatar{width:clamp(64px,13vmin,120px);height:clamp(64px,13vmin,120px)}
+body:not(.playing) .sub{font-size:clamp(15px,3.2vmin,28px)}
+body:not(.playing) .grid{flex:1;grid-auto-rows:1fr;gap:clamp(12px,2.2vmin,22px)}
+body:not(.playing) .card{justify-content:center;gap:clamp(4px,1vmin,10px);padding:clamp(14px,2.5vmin,26px) 10px;border-radius:clamp(20px,3vmin,30px)}
+body:not(.playing) .card .ic{position:static;font-size:clamp(58px,14vmin,150px);line-height:1}
+body:not(.playing) .card .ic svg{width:clamp(62px,15vmin,160px);height:clamp(62px,15vmin,160px)}
+body:not(.playing) .card b{font-size:clamp(19px,4.6vmin,42px)}
+body:not(.playing) .card small{font-size:clamp(12px,2.7vmin,24px)}
+body:not(.playing) .card .best{font-size:clamp(11px,2.3vmin,20px)}
+body:not(.playing) .grid>.card:last-child:nth-child(odd){grid-column:1/-1}
 /* full-screen play mode */
 html:fullscreen,html:-webkit-full-screen{background:#0d0620}
 body.playing{overflow-x:hidden}
