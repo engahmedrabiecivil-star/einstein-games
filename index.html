@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0620">
 <title>ألعاب أينشتاين</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -105,6 +109,12 @@ h1,b,.opt,.btn,.pn{font-weight:800}
 .pin{position:absolute;top:-8px;left:50%;width:14px;height:14px;border-radius:50%;background:#e5484d;box-shadow:0 2px 3px #0008}
 .sticky{background:#fff08a;color:#3a3010;font-size:13px;line-height:1.5;padding:7px;margin-top:4px;min-height:54px;display:flex;align-items:center;justify-content:center;transform:rotate(1.5deg)}
 .pol{font-family:inherit}
+/* full-screen play mode */
+html:fullscreen,html:-webkit-full-screen{background:#0d0620}
+body.playing{overflow-x:hidden}
+body.playing #app{max-width:760px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+body.playing #app>.panel:last-child{flex:1}
+.fsb{background:#ffffff1a;border:0;color:#fff;border-radius:14px;padding:8px 12px;font-size:17px;font-family:inherit;cursor:pointer}
 </style></head>
 <body><div id="eg-root"><div id="app"></div><div class="toast" id="toast"><img id="toastimg" alt=""><span id="toasttxt"></span></div></div>
 <script>
@@ -125,13 +135,18 @@ const BAD=["أينشتاين بيطلعلك لسانه ","النسبية مش ه
 const pick=a=>a[rnd(0,a.length-1)];
 
 function home(){
+ document.body.classList.remove('playing');exitFS();
  clearAll();
  app.innerHTML=`<div class="hero"><img class="avatar" src="${EIN}" alt=""><h1> ألعاب أينشتاين</h1></div>
  <p class="sub">اختبر ذكاءك مع أينشتاين.. واللي يغلط يشوف لسانه </p>
  <div class="grid">${GAMES.map(g=>`<div class="card ${g.cls}" data-act="start:${g.id}"><div class="ic">${g.ic}</div><b>${g.name}</b><small>${g.desc}</small>${store[g.id]?`<span class="best">أحسن نتيجة: ${store[g.id]}</span>`:''}</div>`).join('')}</div>`;
 }
-function start(id){clearAll();REG['g_'+id]()}
-function hdr(title,right=''){return `<div class="top"><button class="back" data-act="home">→ رجوع</button><b>${title}</b><span class="pill" id="hud">${right}</span></div>`}
+function fsOn(){return document.fullscreenElement||document.webkitFullscreenElement}
+function enterFS(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!fsOn()){try{const r=f.call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
+function exitFS(){const f=document.exitFullscreen||document.webkitExitFullscreen;if(f&&fsOn()){try{const r=f.call(document);if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
+function toggleFS(){fsOn()?exitFS():enterFS()}
+function start(id){enterFS();document.body.classList.add('playing');window.scrollTo(0,0);clearAll();REG['g_'+id]()}
+function hdr(title,right=''){return `<div class="top"><button class="back" data-act="home">→ رجوع</button><b>${title}</b><span style="display:flex;gap:6px;align-items:center"><button class="fsb" data-act="fs" title="ملء الشاشة">⛶</button><span class="pill" id="hud">${right}</span></span></div>`}
 function finish(id,score,max,unit){
  const best=saveBest(id,score);
  const r=score/max;
@@ -411,7 +426,7 @@ function g_escape(){
 const REG={g_river,g_logic,g_match,g_murder,g_escape};
 function init(){
  app=$('#app');
- document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.getAttribute('data-act');if(a==='home')home();else if(a.startsWith('start:'))start(a.slice(6))});
+ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.getAttribute('data-act');if(a==='home')home();else if(a==='fs')toggleFS();else if(a.startsWith('start:'))start(a.slice(6))});
  home();
 }
 
