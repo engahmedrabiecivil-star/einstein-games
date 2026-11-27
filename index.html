@@ -122,6 +122,12 @@ body:not(.playing) .card b{font-size:clamp(19px,4.6vmin,42px)}
 body:not(.playing) .card small{font-size:clamp(12px,2.7vmin,24px)}
 body:not(.playing) .card .best{font-size:clamp(11px,2.3vmin,20px)}
 body:not(.playing) .grid>.card:last-child:nth-child(odd){grid-column:1/-1}
+/* number link */
+.nlwrap{display:flex;justify-content:center;margin:10px 0}
+.nl{width:100%;max-width:min(100%,62vh);aspect-ratio:1;touch-action:none;border-radius:10px;box-shadow:0 6px 18px #0007;border:2px solid #bdbdbd;background:#fafafa;user-select:none;-webkit-user-select:none}
+.nlbtns{display:flex;gap:12px;justify-content:center;margin-top:6px}
+.nlb{flex:1;max-width:200px;border:0;border-radius:14px;padding:13px;font-size:18px;font-weight:800;color:#fff;font-family:inherit;background:linear-gradient(180deg,#ff8a5c,#f0643a);box-shadow:0 5px 0 #b8431f,0 8px 14px #0006;cursor:pointer}
+.nlb:active{transform:translateY(3px);box-shadow:0 2px 0 #b8431f}
 /* full-screen play mode */
 html:fullscreen,html:-webkit-full-screen{background:#0d0620}
 body.playing{overflow-x:hidden}
@@ -183,8 +189,8 @@ function quiz(id,title,items,perQ){
  }
  show();
 }
-const ICONS={river: `<svg viewBox="0 0 64 64" width="62" height="62"><path d="M4 40 q8-6 14 0 t14 0 t14 0 t14 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M12 30 H52 L46 44 H18Z" fill="#fff"/><path d="M32 30 V10 L46 24 H32Z" fill="#ffffffcc"/></svg>`, logic: `<svg viewBox="0 0 64 64" width="62" height="62"><rect x="8" y="8" width="48" height="48" rx="6" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 8V56M40 8V56M8 24H56M8 40H56" stroke="#fff" stroke-width="3"/><circle cx="16" cy="16" r="4" fill="#fff"/><circle cx="32" cy="32" r="4" fill="#fff"/><circle cx="48" cy="48" r="4" fill="#fff"/></svg>`, match: `<svg viewBox="0 0 64 64" width="62" height="62"><g transform="rotate(-35 32 32)"><rect x="29" y="14" width="6" height="40" rx="2" fill="#fff"/><ellipse cx="32" cy="14" rx="7" ry="9" fill="#ff5a36" stroke="#fff" stroke-width="2"/></g></svg>`, murder: `<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="27" cy="27" r="17" fill="none" stroke="#fff" stroke-width="6"/><path d="M40 40 L58 58" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`, escape: `<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="20" cy="32" r="12" fill="none" stroke="#fff" stroke-width="6"/><path d="M32 32 H58 M48 32 V44 M56 32 V40" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`};
-const GAMES=[{id:'river',cls:'g1',ic:ICONS.river,name:'عبور النهر',desc:'انقل الكل للضفة التانية من غير مشاكل'},{id:'logic',cls:'g2',ic:ICONS.logic,name:'شبكة المنطق',desc:'حط كل واحد فى مكانه من الأدلة'},{id:'match',cls:'g3',ic:ICONS.match,name:'أعواد الكبريت',desc:'حرّك عود واحد وصلّح المعادلة'},{id:'murder',cls:'g4',ic:ICONS.murder,name:'لغز الجريمة',desc:'حلل الأقوال وحدد القاتل'},{id:'escape',cls:'g5',ic:ICONS.escape,name:'الهروب من المعمل',desc:'ألغاز مترابطة تفتح المرحلة اللي بعدها'}];
+const ICONS={river: `<svg viewBox="0 0 64 64" width="62" height="62"><path d="M4 40 q8-6 14 0 t14 0 t14 0 t14 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M12 30 H52 L46 44 H18Z" fill="#fff"/><path d="M32 30 V10 L46 24 H32Z" fill="#ffffffcc"/></svg>`, logic: `<svg viewBox="0 0 64 64" width="62" height="62"><rect x="6" y="6" width="52" height="52" rx="7" fill="#fff" fill-opacity=".15" stroke="#fff" stroke-width="3"/><path d="M19 19 H45 V32 M19 45 V32 H32" stroke="#ffd23f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M45 45 H32" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><g font-family="Arial" font-weight="800" font-size="11" text-anchor="middle"><rect x="12" y="12" width="14" height="14" rx="3" fill="#e5482f"/><text x="19" y="23" fill="#fff">1</text><rect x="38" y="25" width="14" height="14" rx="3" fill="#e5482f"/><text x="45" y="36" fill="#fff">1</text><rect x="12" y="38" width="14" height="14" rx="3" fill="#16a34a"/><text x="19" y="49" fill="#fff">2</text><rect x="25" y="38" width="14" height="14" rx="3" fill="#16a34a"/><text x="32" y="49" fill="#fff">2</text></g></svg>`, match: `<svg viewBox="0 0 64 64" width="62" height="62"><g transform="rotate(-35 32 32)"><rect x="29" y="14" width="6" height="40" rx="2" fill="#fff"/><ellipse cx="32" cy="14" rx="7" ry="9" fill="#ff5a36" stroke="#fff" stroke-width="2"/></g></svg>`, murder: `<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="27" cy="27" r="17" fill="none" stroke="#fff" stroke-width="6"/><path d="M40 40 L58 58" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`, escape: `<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="20" cy="32" r="12" fill="none" stroke="#fff" stroke-width="6"/><path d="M32 32 H58 M48 32 V44 M56 32 V40" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`};
+const GAMES=[{id:'river',cls:'g1',ic:ICONS.river,name:'عبور النهر',desc:'انقل الكل للضفة التانية من غير مشاكل'},{id:'path',cls:'g2',ic:ICONS.logic,name:'توصيل الأرقام',desc:'وصّل كل رقم باللي زيه من غير ما الخطوط تتقاطع'},{id:'match',cls:'g3',ic:ICONS.match,name:'أعواد الكبريت',desc:'حرّك عود واحد وصلّح المعادلة'},{id:'murder',cls:'g4',ic:ICONS.murder,name:'لغز الجريمة',desc:'حلل الأقوال وحدد القاتل'},{id:'escape',cls:'g5',ic:ICONS.escape,name:'الهروب من المعمل',desc:'ألغاز مترابطة تفتح المرحلة اللي بعدها'}];
 function msg(html){const m=$('#fb');if(m)m.innerHTML=html}
 
 const SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
@@ -291,64 +297,108 @@ function g_river(){
  }
  init();
 }
-/* ===== 2 logic grid (floor plan) ===== */
-const FEAT={bed:[`<svg viewBox="0 0 40 40" width="26" height="26"><rect x="3" y="14" width="34" height="18" rx="3" fill="#f3c24f"/><rect x="3" y="10" width="10" height="10" rx="3" fill="#fff"/><rect x="3" y="30" width="34" height="3" fill="#8a5a2b"/></svg>`,'السرير'],tv:[`<svg viewBox="0 0 40 40" width="26" height="26"><rect x="4" y="8" width="32" height="22" rx="3" fill="#5a4a8a"/><path d="M17 14 v10 l8 -5z" fill="#fff"/><rect x="14" y="31" width="12" height="3" fill="#5a4a8a"/></svg>`,'التلفزيون'],chair:[`<svg viewBox="0 0 40 40" width="26" height="26"><rect x="11" y="5" width="18" height="16" rx="6" fill="#b8a4ec"/><rect x="8" y="19" width="24" height="9" rx="4" fill="#9a84dd"/><rect x="11" y="28" width="3" height="8" fill="#6a56b0"/><rect x="26" y="28" width="3" height="8" fill="#6a56b0"/></svg>`,'الكرسي'],plant:[`<svg viewBox="0 0 40 40" width="26" height="26"><path d="M20 28 C10 22 8 12 12 6 C16 12 20 16 20 28Z M20 28 C30 22 32 12 28 6 C24 12 20 16 20 28Z M20 28 C18 18 20 8 20 4 C22 10 22 20 20 28Z" fill="#3a9a4a"/><path d="M12 28 H28 L26 37 H14Z" fill="#c97b3a"/></svg>`,'النبتة'],win:[`<svg viewBox="0 0 40 40" width="26" height="26"><rect x="6" y="5" width="28" height="30" rx="2" fill="#bfe4f7" stroke="#8a6a4a" stroke-width="3"/><path d="M20 5 V35 M6 20 H34" stroke="#8a6a4a" stroke-width="2.5"/></svg>`,'الشباك']};
-const ROOMS=[['غرفة المعيشة','#e6d3c0'],['الحمام','#fbefc4'],['غرفة النوم','#f8d9d2']];
-const room=(r,c)=>c<2?0:(r<3?1:2);
-const PEOPLE=['أمير','بسنت','جلال','دعاء','وليد'];
-function logicGen(){
- const N=5;
- for(let tries=0;tries<200;tries++){
-  const feat=Array.from({length:N},()=>Array(N).fill(null));
-  const kinds=['bed','bed','tv','chair','chair','plant','win'];
-  kinds.forEach(k=>{let r,c;do{r=rnd(0,N-1);c=rnd(0,N-1)}while(feat[r][c]);feat[r][c]=k});
-  const near=(r,c,k)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>feat[r+a]&&feat[r+a][c+b]==k);
-  const on=(r,c)=>feat[r][c];
-  // candidate clue predicates for a cell
-  const cl=(r,c)=>{const o=[];if(on(r,c))o.push({t:`كان على ${FEAT[on(r,c)][1]}.`,f:(a,b)=>feat[a][b]==on(r,c)});
-   o.push({t:`كان فى ${ROOMS[room(r,c)][0]}.`,f:(a,b)=>room(a,b)==room(r,c)});
-   Object.keys(FEAT).forEach(k=>{if(near(r,c,k))o.push({t:`كان جنب ${FEAT[k][1]}.`,f:(a,b)=>!!([[1,0],[-1,0],[0,1],[0,-1]].some(([x,y])=>feat[a+x]&&feat[a+x][b+y]==k))})});
-   return o};
-  const perm=shuf([0,1,2,3,4]);const rows=shuf([0,1,2,3,4]);
-  const cells=PEOPLE.map((_,i)=>[rows[i],perm[i]]);
-  const clues=PEOPLE.map((_,i)=>i<4?[pick(cl(...cells[i]))]:[]);
-  const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
-  const P=perms([0,1,2,3,4]);
-  const count=()=>{let n=0;for(const rp of P){for(const cp of P){let ok=true;for(let i=0;i<4&&ok;i++)for(const q of clues[i])if(!q.f(rp[i],cp[i])){ok=false;break}if(ok)n++;if(n>1)return n}}return n};
-  let n=count();
-  for(let k=0;k<10&&n>1;k++){const i=rnd(0,3);const c=pick(cl(...cells[i]));if(!clues[i].some(x=>x.t==c.t)){clues[i].push(c);n=count()}}
-  if(n==1)return{feat,cells,clues};
+/* ===== 2 number link (توصيل الأرقام) ===== */
+const PCOL=['#2f6fdb','#e5482f','#f59e1b','#16a34a','#a21caf','#0ea5b7','#db2777','#65a30d','#7c4a1e'];
+const PLV=[[5,4],[6,5],[7,7],[8,9]];
+function pathGen(N,K){
+ const ok=(r,c)=>r>=0&&c>=0&&r<N&&c<N,D=[[1,0],[-1,0],[0,1],[0,-1]];
+ for(let t=0;t<4000;t++){
+  const g=Array.from({length:N},()=>Array(N).fill(-1)),sol=[];let bad=false;
+  for(let k=0;k<K&&!bad;k++){
+   const free=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(g[r][c]<0)free.push([r,c]);
+   if(!free.length){bad=true;break}
+   let cur=pick(free);const p=[cur];g[cur[0]][cur[1]]=k;
+   const L=rnd(3,Math.max(4,Math.round(N*1.8)));
+   while(p.length<L){
+    const nb=shuf(D).map(([a,b])=>[cur[0]+a,cur[1]+b]).filter(([r,c])=>ok(r,c)&&g[r][c]<0);
+    if(!nb.length)break;
+    // prefer keeping going straight sometimes for nicer shapes
+    cur=nb[0];p.push(cur);g[cur[0]][cur[1]]=k;
+   }
+   const a=p[0],b=p[p.length-1];
+   if(p.length<3||Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])<2){bad=true;break}
+   sol.push(p);
+  }
+  if(!bad){window._nlsol=sol;return sol.map(p=>[p[0],p[p.length-1]])}
  }
  return null;
 }
-function g_logic(){
- let round=0,score=0;
- function next(){
-  const G=logicGen();
-  if(!G){finish('logic',score,3,'لغز اتحل');return}
-  const place=Array(5).fill(null);let sel=0;
-  function conflict(i){const p=place[i];if(!p)return false;return place.some((q,j)=>j!=i&&q&&(q[0]==p[0]||q[1]==p[1]))}
+function g_path(){
+ let L=0;
+ function level(){
+  const [N,K]=PLV[L];const ends=pathGen(N,K);
+  if(!ends){finish('path',L,PLV.length,'مرحلة اتحلت');return}
+  const endAt={};ends.forEach(([a,b],k)=>{endAt[a+'']=k;endAt[b+'']=k});
+  let paths=ends.map(()=>[]),hist=[],act=-1,won=false;
+  const key=(r,c)=>r+','+c,eq=(a,b)=>a&&b&&a[0]==b[0]&&a[1]==b[1];
+  const done=k=>{const p=paths[k];return p.length>1&&endAt[p[0]+'']===k&&endAt[p[p.length-1]+'']===k&&!eq(p[0],p[p.length-1])};
+  const owner=(r,c)=>{for(let k=0;k<K;k++)if(paths[k].some(x=>x[0]==r&&x[1]==c))return k;return -1};
+  app.innerHTML=hdr('توصيل الأرقام',`مرحلة ${L+1}/${PLV.length}`)+`<div class="titlebanner">توصيل الأرقام</div><div class="panel"><div class="say">وصّل كل رقم بالرقم اللي زيه بخط. اسحب صباعك من الرقم لحد التاني. الخطوط ممنوع تتقاطع أو تعدّي على بعض.</div><div class="nlwrap"><svg id="nl" class="nl" viewBox="0 0 ${N*10} ${N*10}"></svg></div><div class="nlbtns"><button class="nlb" id="undo">↶ تراجع</button><button class="nlb" id="clr">✕ مسح الكل</button></div><div class="say" id="fb"></div></div>`;
+  const svg=$('#nl');
   function draw(){
-   const pol=PEOPLE.map((n,i)=>`<div class="pol ${sel==i?'sel':''}" data-p="${i}"><div class="ph">${avatar(i,64)}${i==4?'<svg class="cross" viewBox="0 0 64 64"><path d="M4 4 L60 60 M60 4 L4 60" stroke="#e5484d" stroke-width="5"/></svg>':''}</div><b class="pn">${n}${place[i]?' ✓':''}</b><div class="bub">${i==4?'<b>الضحية:</b> فى آخر مربع فاضل.':G.clues[i].map(c=>c.t).join(' ')}</div></div>`).join('');
-   let grid='';for(let r=0;r<5;r++)for(let c=0;c<5;c++){const who=place.findIndex(p=>p&&p[0]==r&&p[1]==c);const f=G.feat[r][c];
-    grid+=`<div class="fc ${who>=0&&conflict(who)?'bad':''}" data-r="${r}" data-c="${c}" style="background:${ROOMS[room(r,c)][1]}">${f?`<span class="fi">${FEAT[f][0]}</span>`:''}${who>=0?`<span class="pawn" style="background:${['#e69f2b','#58b368','#4fc3d9','#8a7bd8','#e5666b'][who]}">${PEOPLE[who][0]}</span>`:''}</div>`}
-   app.innerHTML=hdr('شبكة المنطق',`${round+1}/3`)+`<div class="panel"><div class="say"><b>إزاى تلعب:</b> اختار شخص وبعدين دوس على مربع فى الخريطة. كل شخص فى صف وعمود لوحده (زى السودوكو) والأدلة لازم تتحقق. الأسماء: الحمام والمعيشة والنوم ملونين بألوان مختلفة.</div>
-   <div class="pols">${pol}</div><div class="plan">${grid}</div>
-   <div class="note"> لو عرفت إن أمير على سرير معين، يبقى محدش تانى فى نفس الصف ولا العمود. اشطب المربعات دى فى دماغك!</div>
-   <button class="btn" id="chk">تحقق</button><div class="say" id="fb">اللون الأحمر على المربع = شخصين فى نفس الصف أو العمود.</div></div>`;
-   app.querySelectorAll('.pol').forEach(e=>e.onclick=()=>{sel=+e.dataset.p;draw()});
-   app.querySelectorAll('.fc').forEach(e=>e.onclick=()=>{const r=+e.dataset.r,c=+e.dataset.c;
-    const w=place.findIndex(p=>p&&p[0]==r&&p[1]==c);
-    if(w==sel){place[sel]=null}else{if(w>=0)place[w]=null;place[sel]=[r,c];if(place.filter(Boolean).length<5){const nx=place.findIndex(p=>!p);if(nx>=0)sel=nx}}draw()});
-   $('#chk').onclick=()=>{
-    if(place.some(p=>!p)){msg('لسه فى ناس مش متحطة على الخريطة.');return}
-    if(place.some((p,i)=>conflict(i))){msg('فى شخصين فى نفس الصف أو العمود.');toast(pick(BAD),true,900);return}
-    for(let i=0;i<4;i++)for(const q of G.clues[i])if(!q.f(place[i][0],place[i][1])){msg(`دليل ${PEOPLE[i]} مش متحقق: ${q.t}`);toast(pick(BAD),true,900);return}
-    score++;toast(pick(GOOD),true,1100);later(()=>{round++;round<3?next():finish('logic',score,3,'لغز اتحل')},1300)};
+   let h=`<rect width="${N*10}" height="${N*10}" fill="#fafafa"/>`;
+   for(let i=0;i<=N;i++)h+=`<path d="M${i*10} 0V${N*10}M0 ${i*10}H${N*10}" stroke="#c9c9c9" stroke-width=".35"/>`;
+   paths.forEach((p,k)=>{if(!p.length)return;
+    p.forEach(([r,c])=>{h+=`<rect x="${c*10}" y="${r*10}" width="10" height="10" fill="${PCOL[k]}" opacity="${done(k)?.16:.08}"/>`});
+    if(p.length>1){const pts=p.map(([r,c])=>`${c*10+5},${r*10+5}`).join(' ');
+     h+=`<polyline points="${pts}" fill="none" stroke="#0003" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(.4 .6)"/><polyline points="${pts}" fill="none" stroke="${PCOL[k]}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.5 -.5)"/>`}});
+   ends.forEach((pr,k)=>pr.forEach(([r,c])=>{
+    h+=`<g transform="translate(${c*10} ${r*10})"><rect x="1" y="1.6" width="8" height="8" rx="1.8" fill="#0004"/><rect x="1" y="1" width="8" height="8" rx="1.8" fill="${PCOL[k]}"/><rect x="1.6" y="1.5" width="6.8" height="3.2" rx="1.4" fill="#fff" opacity=".22"/><text x="5" y="7.6" text-anchor="middle" font-size="6.6" font-weight="800" fill="#fff" style="font-family:Arial,sans-serif">${k+1}</text></g>`}));
+   svg.innerHTML=h;
+   const n=ends.filter((_,k)=>done(k)).length;
+   $('#fb').innerHTML=`متوصّل: <b>${n}</b> من ${K}`;
   }
+  const snap=()=>{hist.push(JSON.stringify(paths));if(hist.length>80)hist.shift()};
+  function cellAt(e){const b=svg.getBoundingClientRect();const c=Math.floor((e.clientX-b.left)/b.width*N),r=Math.floor((e.clientY-b.top)/b.height*N);return r>=0&&c>=0&&r<N&&c<N?[r,c]:null}
+  function down(e){
+   if(won)return;const cell=cellAt(e);if(!cell)return;
+   const ek=endAt[cell+''];
+   if(ek!==undefined){snap();paths[ek]=[cell];act=ek}
+   else{const o=owner(...cell);if(o<0)return;snap();const p=paths[o];const i=p.findIndex(x=>eq(x,cell));paths[o]=p.slice(0,i+1);act=o}
+   try{svg.setPointerCapture(e.pointerId)}catch(_){}
+   e.preventDefault();draw();
+  }
+  function step(cell){
+   const p=paths[act],last=p[p.length-1];
+   if(eq(cell,last))return;
+   if(Math.abs(cell[0]-last[0])+Math.abs(cell[1]-last[1])!=1)return false;
+   if(done(act)){ // extending a finished path only allowed by backing up
+    if(p.length>1&&eq(cell,p[p.length-2])){p.pop();return true}return false}
+   const i=p.findIndex(x=>eq(x,cell));
+   if(i>=0){paths[act]=p.slice(0,i+1);return true}
+   const ek=endAt[cell+''];
+   if(ek!==undefined&&ek!==act)return false;
+   if(ek===act&&eq(cell,p[0]))return false;
+   const o=owner(...cell);
+   if(o>=0&&o!==act){ // cut the other line at this cell (like Flow)
+    const q=paths[o],j=q.findIndex(x=>eq(x,cell));paths[o]=q.slice(0,j)}
+   p.push(cell);return true;
+  }
+  function move(e){
+   if(act<0||won)return;const cell=cellAt(e);if(!cell)return;
+   const p=paths[act],last=p[p.length-1];
+   // walk straight lines if the finger jumps several cells
+   let guard=0,ch=false;
+   while(!eq(paths[act][paths[act].length-1],cell)&&guard++<20){
+    const l=paths[act][paths[act].length-1];
+    const dr=Math.sign(cell[0]-l[0]),dc=Math.sign(cell[1]-l[1]);
+    const nx=dr&&dc?(Math.abs(cell[0]-l[0])>=Math.abs(cell[1]-l[1])?[l[0]+dr,l[1]]:[l[0],l[1]+dc]):[l[0]+dr,l[1]+dc];
+    if(step(nx)!==true)break;ch=true;
+   }
+   if(ch)draw();
+  }
+  function up(){
+   if(act<0)return;act=-1;
+   if(!won&&ends.every((_,k)=>done(k))){won=true;draw();toast(pick(GOOD),true,1200);
+    later(()=>{L++;L<PLV.length?level():finish('path',L,PLV.length,'مرحلة اتحلت')},1400)}
+  }
+  svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  $('#undo').onclick=()=>{if(won||!hist.length)return;paths=JSON.parse(hist.pop());draw()};
+  $('#clr').onclick=()=>{if(won)return;snap();paths=ends.map(()=>[]);draw()};
   draw();
  }
- next();
+ level();
 }
 /* ===== 3 matchsticks ===== */
 function g_match(){
@@ -454,7 +504,7 @@ function g_escape(){
 }
 
 
-const REG={g_river,g_logic,g_match,g_murder,g_escape};
+const REG={g_river,g_path,g_match,g_murder,g_escape};
 function init(){
  app=$('#app');
  document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.getAttribute('data-act');if(a==='home')home();else if(a==='fs')toggleFS();else if(a.startsWith('start:'))start(a.slice(6))});
