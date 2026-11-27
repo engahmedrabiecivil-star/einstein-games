@@ -133,6 +133,8 @@ body:not(.playing) .grid>.card:last-child:nth-child(odd){grid-column:1/-1}
 .mzpad .nlb{padding:10px 0;font-size:22px}
 .mseq{background:linear-gradient(135deg,#6a1fc2 0%,#4b2ad8 45%,#2f7df2 100%)!important;border:0!important;border-radius:18px!important;padding:16px 10px!important;box-shadow:inset 0 0 40px #0005,0 6px 18px #0006}
 .st{cursor:pointer}.st.off:hover rect:last-child{stroke:#fff}
+.sb{background:transparent;border:0;box-shadow:none}
+#sbu,#sbr{background:linear-gradient(180deg,#8b7bff,#5b48e0);box-shadow:0 5px 0 #3b2ba8,0 8px 14px #0006}
 /* full-screen play mode */
 html:fullscreen,html:-webkit-full-screen{background:#0d0620}
 body.playing{overflow-x:hidden}
@@ -194,8 +196,8 @@ function quiz(id,title,items,perQ){
  }
  show();
 }
-const ICONS={maze: `<svg viewBox="0 0 64 64" width="62" height="62"><path d="M10 54 V36 H26 V22 H12 V10 H40 V24 M40 24 H54 V40 H38 V54" stroke="#0004" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(1 2)"/><path d="M10 54 V36 H26 V22 H12 V10 H40 V24 M40 24 H54 V40 H38 V54" stroke="#fff8d2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M50 4 Q46 8 47 12 M53 5 Q52 9 49 12" stroke="#3f9b2e" stroke-width="2" fill="none"/><path d="M44 12 Q49 9 54 12 Q52 20 49 25 Q46 20 44 12Z" fill="#f07a1a"/></svg>`,river: `<svg viewBox="0 0 64 64" width="62" height="62"><path d="M4 40 q8-6 14 0 t14 0 t14 0 t14 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M12 30 H52 L46 44 H18Z" fill="#fff"/><path d="M32 30 V10 L46 24 H32Z" fill="#ffffffcc"/></svg>`, logic: `<svg viewBox="0 0 64 64" width="62" height="62"><rect x="6" y="6" width="52" height="52" rx="7" fill="#fff" fill-opacity=".15" stroke="#fff" stroke-width="3"/><path d="M19 19 H45 V32 M19 45 V32 H32" stroke="#ffd23f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M45 45 H32" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><g font-family="Arial" font-weight="800" font-size="11" text-anchor="middle"><rect x="12" y="12" width="14" height="14" rx="3" fill="#e5482f"/><text x="19" y="23" fill="#fff">1</text><rect x="38" y="25" width="14" height="14" rx="3" fill="#e5482f"/><text x="45" y="36" fill="#fff">1</text><rect x="12" y="38" width="14" height="14" rx="3" fill="#16a34a"/><text x="19" y="49" fill="#fff">2</text><rect x="25" y="38" width="14" height="14" rx="3" fill="#16a34a"/><text x="32" y="49" fill="#fff">2</text></g></svg>`, match: `<svg viewBox="0 0 64 64" width="62" height="62"><g transform="rotate(-35 32 32)"><rect x="29" y="14" width="6" height="40" rx="2" fill="#fff"/><ellipse cx="32" cy="14" rx="7" ry="9" fill="#ff5a36" stroke="#fff" stroke-width="2"/></g></svg>`, murder: `<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="27" cy="27" r="17" fill="none" stroke="#fff" stroke-width="6"/><path d="M40 40 L58 58" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`, escape: `<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="20" cy="32" r="12" fill="none" stroke="#fff" stroke-width="6"/><path d="M32 32 H58 M48 32 V44 M56 32 V40" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`};
-const GAMES=[{id:'river',cls:'g1',ic:ICONS.river,name:'عبور النهر',desc:'انقل الكل للضفة التانية من غير مشاكل'},{id:'path',cls:'g2',ic:ICONS.logic,name:'توصيل الأرقام',desc:'وصّل كل رقم باللي زيه من غير ما الخطوط تتقاطع'},{id:'match',cls:'g3',ic:ICONS.match,name:'أعواد الكبريت',desc:'حرّك عود واحد وصلّح المعادلة'},{id:'maze',cls:'g4',ic:ICONS.maze,name:'هروب الأرنب 🐰',desc:'ساعد الأرنب يوصل للجزر من خلال المتاهة'},{id:'escape',cls:'g5',ic:ICONS.escape,name:'الهروب من المعمل',desc:'ألغاز مترابطة تفتح المرحلة اللي بعدها'}];
+const ICONS={box: `<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="46" cy="46" r="11" fill="#ec3a2a" stroke="#fff" stroke-width="2.5"/><g transform="translate(9 9) scale(3.4)"><rect x="1.1" y="1.6" width="7.8" height="7.8" rx=".8" fill="#0004"/><rect x=".9" y=".7" width="8.2" height="8.2" rx=".9" fill="#e0953e" stroke="#7a4210" stroke-width=".4"/><rect x="2" y="1.8" width="6" height="4.6" fill="none" stroke="#8a4c14" stroke-width=".55"/><path d="M2.3 6.1 L7.7 2.1" stroke="#f6c57a" stroke-width="1.1" stroke-linecap="round"/><rect x="2" y="6.9" width="6" height="1.3" rx=".3" fill="#7a4210" opacity=".7"/></g></svg>`,maze: `<svg viewBox="0 0 64 64" width="62" height="62"><path d="M10 54 V36 H26 V22 H12 V10 H40 V24 M40 24 H54 V40 H38 V54" stroke="#0004" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(1 2)"/><path d="M10 54 V36 H26 V22 H12 V10 H40 V24 M40 24 H54 V40 H38 V54" stroke="#fff8d2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M50 4 Q46 8 47 12 M53 5 Q52 9 49 12" stroke="#3f9b2e" stroke-width="2" fill="none"/><path d="M44 12 Q49 9 54 12 Q52 20 49 25 Q46 20 44 12Z" fill="#f07a1a"/></svg>`,river: `<svg viewBox="0 0 64 64" width="62" height="62"><path d="M4 40 q8-6 14 0 t14 0 t14 0 t14 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M12 30 H52 L46 44 H18Z" fill="#fff"/><path d="M32 30 V10 L46 24 H32Z" fill="#ffffffcc"/></svg>`, logic: `<svg viewBox="0 0 64 64" width="62" height="62"><rect x="6" y="6" width="52" height="52" rx="7" fill="#fff" fill-opacity=".15" stroke="#fff" stroke-width="3"/><path d="M19 19 H45 V32 M19 45 V32 H32" stroke="#ffd23f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M45 45 H32" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><g font-family="Arial" font-weight="800" font-size="11" text-anchor="middle"><rect x="12" y="12" width="14" height="14" rx="3" fill="#e5482f"/><text x="19" y="23" fill="#fff">1</text><rect x="38" y="25" width="14" height="14" rx="3" fill="#e5482f"/><text x="45" y="36" fill="#fff">1</text><rect x="12" y="38" width="14" height="14" rx="3" fill="#16a34a"/><text x="19" y="49" fill="#fff">2</text><rect x="25" y="38" width="14" height="14" rx="3" fill="#16a34a"/><text x="32" y="49" fill="#fff">2</text></g></svg>`, match: `<svg viewBox="0 0 64 64" width="62" height="62"><g transform="rotate(-35 32 32)"><rect x="29" y="14" width="6" height="40" rx="2" fill="#fff"/><ellipse cx="32" cy="14" rx="7" ry="9" fill="#ff5a36" stroke="#fff" stroke-width="2"/></g></svg>`, murder: `<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="27" cy="27" r="17" fill="none" stroke="#fff" stroke-width="6"/><path d="M40 40 L58 58" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`, escape: `<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="20" cy="32" r="12" fill="none" stroke="#fff" stroke-width="6"/><path d="M32 32 H58 M48 32 V44 M56 32 V40" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`};
+const GAMES=[{id:'river',cls:'g1',ic:ICONS.river,name:'عبور النهر',desc:'انقل الكل للضفة التانية من غير مشاكل'},{id:'path',cls:'g2',ic:ICONS.logic,name:'توصيل الأرقام',desc:'وصّل كل رقم باللي زيه من غير ما الخطوط تتقاطع'},{id:'match',cls:'g3',ic:ICONS.match,name:'أعواد الكبريت',desc:'حرّك عود واحد وصلّح المعادلة'},{id:'maze',cls:'g4',ic:ICONS.maze,name:'هروب الأرنب 🐰',desc:'ساعد الأرنب يوصل للجزر من خلال المتاهة'},{id:'box',cls:'g5',ic:ICONS.box,name:'ادفع الصناديق',desc:'ادفع الصناديق لمكانها من غير ما تحبس نفسك'}];
 function msg(html){const m=$('#fb');if(m)m.innerHTML=html}
 
 const SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
@@ -501,43 +503,65 @@ function g_maze(){
  level();
 }
 document.addEventListener('keydown',e=>window._mzkey&&window._mzkey(e));
-/* ===== 5 escape room (illustrated lab) ===== */
-const norm=s=>s.replace(/[\s\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[ىي]/g,'ي');
-const ESC=[
- {t:'السبورة والدرج',q:'لقيت درج مقفول فى معمل أينشتاين، وعلى السبورة سلسلة أرقام. اكتب الرقم اللي بيفتح الدرج.',a:['30'],h:'الفرق بين الأرقام بيزيد 2، 4، 6، 8..',out:'الدرج اتفتح! فيه ورقة مكتوب عليها حروف مبعثرة.'},
- {t:'الورقة',q:'رتّب الحروف اللي على الورقة تطلع كلمة مرتبطة بأينشتاين (نظرية).',a:['نسبيه'],h:'أشهر نظرياته. أولها نون.',out:'الكلمة طلعت «نسبية» (5 حروف)! ورا الورقة ملاحظة للخزنة.'},
- {t:'الخزنة',q:'الملاحظة بتقول: كود الخزنة = الرقم اللي فتح الدرج ÷ عدد حروف الكلمة، وبعده اكتب 2 (زي المربع فى E=mc²). الكود كام؟',a:['62'],h:'30 ÷ 5 = ؟ وبعدين اكتب 2 جنبه.',out:'الخزنة اتفتحت! جواها 3 مفاتيح لـ3 أبواب.'},
- {t:'الأبواب',q:'المفتاح الصح ورا باب واحد بس، ولافتة واحدة بس صح. المفتاح ورا أنهى باب؟ (اكتب الرقم)',a:['3'],h:'جرّب تفترض المفتاح ورا كل باب وعد اللافتات الصح.',out:'فتحت الباب وهربت من المعمل!'}
-];
-function escScene(s){
- const wall=`<rect width="360" height="220" fill="#3b3a63"/><rect y="170" width="360" height="50" fill="#6b4a2b"/><path d="M0 170 H360" stroke="#4a3219" stroke-width="3"/>
- <rect x="258" y="18" width="64" height="76" fill="#1b1b2e" stroke="#c9a14a" stroke-width="4"/><image href="${EIN}" x="262" y="22" width="56" height="68" preserveAspectRatio="xMidYMid slice"/>`;
- const glow='filter="url(#gl)"';
- let sc='';
- if(s==0)sc=`<rect x="20" y="20" width="210" height="110" rx="4" fill="#1f5a45" stroke="#8a5a2b" stroke-width="6"/><text x="44" y="85" font-size="30" fill="#f4f4f0" text-anchor="middle" font-weight="800">2</text><text x="86" y="85" font-size="30" fill="#f4f4f0" text-anchor="middle" font-weight="800">6</text><text x="128" y="85" font-size="30" fill="#f4f4f0" text-anchor="middle" font-weight="800">12</text><text x="172" y="85" font-size="30" fill="#f4f4f0" text-anchor="middle" font-weight="800">20</text><text x="210" y="85" font-size="30" fill="#f4f4f0" text-anchor="middle" font-weight="800">؟</text><text x="125" y="115" font-size="12" fill="#cfe9dc" text-anchor="middle">E = mc²</text>
- <rect x="40" y="140" width="190" height="40" fill="#8a5a2b" stroke="#5a3a1b" stroke-width="3"/><rect x="95" y="150" width="80" height="20" rx="3" fill="#6b4420"/><circle cx="135" cy="160" r="4" fill="#ffd23f"/>`;
- if(s==1)sc=`<rect x="30" y="130" width="230" height="50" fill="#8a5a2b" stroke="#5a3a1b" stroke-width="3"/><g transform="rotate(-6 150 110)"><rect x="80" y="52" width="140" height="84" fill="#f6f0dc" stroke="#cbb98a"/><text x="150" y="104" font-size="26" fill="#3a2a12" text-anchor="middle" font-weight="800">ة ي ب س ن</text></g>`;
- if(s==2)sc=`<rect x="50" y="48" width="130" height="122" rx="8" fill="#6c7682" stroke="#3d444c" stroke-width="5"/><circle cx="115" cy="104" r="26" fill="#9aa4af" stroke="#3d444c" stroke-width="4"/><path d="M115 104 L115 84" stroke="#222" stroke-width="4"/><rect x="190" y="70" width="60" height="70" fill="#f6f0dc" stroke="#cbb98a" transform="rotate(5 220 105)"/><text x="220" y="100" font-size="10" fill="#3a2a12" text-anchor="middle" transform="rotate(5 220 105)">الكود =</text><text x="220" y="116" font-size="10" fill="#3a2a12" text-anchor="middle" transform="rotate(5 220 105)">30 ÷ 5 ثم 2</text>`;
- if(s==3){const sg=['المفتاح ورايا','المفتاح مش ورا الباب 1','المفتاح مش ورايا'];sc=[0,1,2].map(k=>`<g transform="translate(${18+k*82},34)"><rect width="70" height="136" rx="4" fill="#8a5a2b" stroke="#5a3a1b" stroke-width="4"/><rect x="10" y="12" width="50" height="28" fill="#f6f0dc" stroke="#cbb98a"/><text x="35" y="24" font-size="7.5" fill="#3a2a12" text-anchor="middle">${sg[k].split(' ').slice(0,2).join(' ')}</text><text x="35" y="34" font-size="7.5" fill="#3a2a12" text-anchor="middle">${sg[k].split(' ').slice(2).join(' ')}</text><text x="35" y="86" font-size="30" fill="#ffd23f" text-anchor="middle" font-weight="800">${k+1}</text><circle cx="58" cy="90" r="4" fill="#ffd23f"/></g>`).join('')}
- return `<svg viewBox="0 0 360 220" class="scene">${wall}${sc}</svg>`;
-}
-function g_escape(){
- let s=0,hints=0;
- function show(){
-  const e=ESC[s];
-  app.innerHTML=hdr('الهروب من المعمل',`مرحلة ${s+1}/4`)+`<div class="panel"><div class="bar"><i style="width:${s/4*100}%"></i></div>${escScene(s)}<div class="say"><b>${e.t}:</b><br>${e.q}</div>
-  <input id="ans" class="inp" inputmode="text" placeholder="اكتب الإجابة" autocomplete="off"><button class="btn" id="ok">جرّب</button><button class="btn" style="background:#ffffff22" id="hn">تلميح (بيخصم نجمة)</button><div class="say" id="fb" style="display:none"></div></div>`;
-  const go=()=>{const v=norm($('#ans').value);if(!v)return;
-   if(e.a.some(x=>norm(x)===v)){const f=$('#fb');f.style.display='block';f.textContent=e.out;toast(pick(GOOD),true,1000);later(()=>{s++;s<ESC.length?show():finish('escape',Math.max(1,4-hints),4,'نجمة')},2200)}
-   else{toast(pick(BAD),true,900)}};
-  $('#ok').onclick=go;$('#ans').onkeydown=ev=>{if(ev.key=='Enter')go()};
-  $('#hn').onclick=()=>{hints++;const f=$('#fb');f.style.display='block';f.textContent='تلميح: '+e.h};
+/* ===== 5 push the box (sokoban) ===== */
+const SBLV=["#######\n#.  $ #\n# @$  #\n#  .  #\n#######","######\n#    #\n# #@ #\n# $* #\n# .* #\n#    #\n######"," #######\n #     #\n # .$. #\n## $@$ #\n#  .$. #\n#      #\n########","####\n# .#\n#  ###\n#*@  #\n#  $ #\n#  ###\n####","  ####\n###  ####\n#     $ #\n# #  #$ #\n# . .#@ #\n#########"];
+const SBDEF=`<defs><linearGradient id="sb-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e0f0"/></linearGradient><linearGradient id="sb-floor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7ff0"/><stop offset="1" stop-color="#2a5fd6"/></linearGradient><radialGradient id="sb-tg" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ff7a6a"/><stop offset=".6" stop-color="#ec3a2a"/><stop offset="1" stop-color="#b3200f"/></radialGradient><linearGradient id="sb-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2b25c"/><stop offset=".5" stop-color="#d98a32"/><stop offset="1" stop-color="#a85e1a"/></linearGradient><linearGradient id="sb-cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8dff"/><stop offset="1" stop-color="#1f4fc9"/></linearGradient><radialGradient id="sb-skin" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffe2c4"/><stop offset="1" stop-color="#e5a874"/></radialGradient><filter id="sb-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation=".9" result="b"/><feFlood flood-color="#7dff6a"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+const SBBOX='<rect x="1.1" y="1.6" width="7.8" height="7.8" rx=".8" fill="#5a2f0c" opacity=".45"/><rect x=".9" y=".7" width="8.2" height="8.2" rx=".9" fill="url(#sb-wood)" stroke="#7a4210" stroke-width=".4"/><rect x="2" y="1.8" width="6" height="4.6" fill="none" stroke="#8a4c14" stroke-width=".55"/><path d="M2.3 6.1 L7.7 2.1" stroke="#f6c57a" stroke-width="1.1" stroke-linecap="round"/><rect x="2" y="6.9" width="6" height="1.3" rx=".3" fill="#7a4210" opacity=".7"/><g fill="#e8e8ef"><circle cx="1.7" cy="1.5" r=".45"/><circle cx="8.3" cy="1.5" r=".45"/><circle cx="1.7" cy="8.1" r=".45"/><circle cx="8.3" cy="8.1" r=".45"/></g>';
+const SBMAN='<ellipse cx="5" cy="9.2" rx="3.4" ry=".9" fill="#0005"/><rect x="2.6" y="5.6" width="4.8" height="3.5" rx="1.2" fill="url(#sb-cap)"/><rect x="6.6" y="6" width="2.4" height="1.4" rx=".7" fill="#3a74f0"/><rect x="3" y="2.2" width="4.2" height="3.8" rx="1" fill="url(#sb-skin)"/><rect x="4.4" y="3.6" width=".7" height="1.3" rx=".35" fill="#1a1a1a"/><rect x="5.9" y="3.6" width=".7" height="1.3" rx=".35" fill="#1a1a1a"/><path d="M2.6 2.9 Q2.6 .6 5.2 .6 Q7.6 .6 7.6 2.6Z" fill="url(#sb-cap)"/><path d="M6.8 2.5 Q8.9 2.2 9 3 Q7.8 3.4 6.6 3.1Z" fill="#1f4fc9"/><path d="M3.4 1.4 Q4.6 .9 6 1.1" stroke="#fff" stroke-opacity=".5" stroke-width=".4" fill="none"/>';
+function g_box(){
+ let L=0;
+ function level(){
+  const rows=SBLV[L].split('\n');const H=rows.length,W=Math.max(...rows.map(r=>r.length));
+  const wall=new Set(),tg=new Set();let boxes=[],pl;
+  rows.forEach((r,y)=>[...r].forEach((c,x)=>{const k=x+','+y;if(c=='#')wall.add(k);if('.*+'.includes(c))tg.add(k);if('$*'.includes(c))boxes.push([x,y]);if('@+'.includes(c))pl=[x,y]}));
+  // floor = cells reachable from the player
+  const floor=new Set(),q=[pl];floor.add(pl+'');
+  while(q.length){const [x,y]=q.pop();[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const n=[x+a,y+b],k=n+'';if(!floor.has(k)&&!wall.has(k)&&n[0]>=0&&n[1]>=0&&n[0]<W&&n[1]<H){floor.add(k);q.push(n)}})}
+  let st='';
+  floor.forEach(k=>{const [x,y]=k.split(',').map(Number);st+=`<rect x="${x*10}" y="${y*10}" width="10" height="10" fill="url(#sb-floor)" stroke="#2350bd" stroke-width=".35"/>`});
+  tg.forEach(k=>{const [x,y]=k.split(',').map(Number);st+=`<circle cx="${x*10+5}" cy="${y*10+5.2}" r="3.6" fill="#8a1a0e" opacity=".5"/><circle cx="${x*10+5}" cy="${y*10+5}" r="3.5" fill="url(#sb-tg)"/><circle cx="${x*10+5}" cy="${y*10+5}" r="2.4" fill="none" stroke="#ff9a8a" stroke-width=".4" opacity=".8"/>`});
+  wall.forEach(k=>{const [x,y]=k.split(',').map(Number);st+=`<g transform="translate(${x*10} ${y*10})"><rect width="10" height="10" fill="#8f89c0"/><rect width="10" height="8.4" rx=".5" fill="url(#sb-wall)"/><path d="M0 2.8H10M0 5.6H10M5 0V2.8M2.5 2.8V5.6M7.5 2.8V5.6M5 5.6V8.4" stroke="#c6c0dd" stroke-width=".4"/></g>`});
+  let hist=[],moves=0,won=false,face=1;
+  app.innerHTML=hdr('ادفع الصناديق',`مرحلة ${L+1}/${SBLV.length}`)+`<div class="titlebanner">ادفع الصناديق</div><div class="panel"><div class="say">ادفع كل صندوق لحد دايرة حمرا. بتقدر تزق بس، مش تشد، فخلي بالك ما تحبسش صندوق في ركن!</div><div class="nlwrap"><svg id="sb" class="nl sb" style="aspect-ratio:${W}/${H}" viewBox="0 0 ${W*10} ${H*10}">${SBDEF}${st}<g id="sbd"></g></svg></div><div class="mzpad"><button class="nlb" id="sbu">↶</button><button class="nlb" data-d="0,-1">▲</button><button class="nlb" id="sbr">⟲</button><button class="nlb" data-d="-1,0">◀</button><button class="nlb" data-d="0,1">▼</button><button class="nlb" data-d="1,0">▶</button></div><div class="say" id="fb"></div></div>`;
+  const dyn=$('#sbd');
+  dyn.innerHTML=boxes.map((b,i)=>`<g class="sbb" id="sbb${i}" style="transition:transform .13s linear"><g class="sbi">${SBBOX}</g></g>`).join('')+`<g id="sbp" style="transition:transform .13s linear"><g id="sbpf">${SBMAN}</g></g>`;
+  const onT=b=>tg.has(b+'');
+  function upd(){
+   boxes.forEach((b,i)=>{const g=$('#sbb'+i);g.style.transform=`translate(${b[0]*10}px,${b[1]*10}px)`;g.querySelector('.sbi').setAttribute('filter',onT(b)?'url(#sb-glow)':'')});
+   $('#sbp').style.transform=`translate(${pl[0]*10}px,${pl[1]*10}px)`;
+   $('#sbpf').setAttribute('transform',face<0?'translate(10 0) scale(-1 1)':'');
+   const n=boxes.filter(onT).length;
+   $('#fb').innerHTML=`الحركات: <b>${moves}</b> — الصناديق في مكانها: <b>${n}</b> من ${boxes.length}`;
+  }
+  function mv(dx,dy){
+   if(won)return;if(dx)face=dx;
+   const n=[pl[0]+dx,pl[1]+dy];if(wall.has(n+'')||!floor.has(n+'')){upd();return}
+   const bi=boxes.findIndex(b=>b[0]==n[0]&&b[1]==n[1]);
+   if(bi>=0){const m=[n[0]+dx,n[1]+dy];if(wall.has(m+'')||!floor.has(m+'')||boxes.some(b=>b[0]==m[0]&&b[1]==m[1])){upd();return}
+    hist.push(JSON.stringify([pl,boxes,moves]));boxes[bi]=m}
+   else hist.push(JSON.stringify([pl,boxes,moves]));
+   pl=n;moves++;upd();
+   if(boxes.every(onT)){won=true;toast(pick(GOOD),true,1200);later(()=>{L++;L<SBLV.length?level():finish('box',L,SBLV.length,'مرحلة اتحلت')},1500)}
+  }
+  app.querySelectorAll('.mzpad [data-d]').forEach(b=>b.onclick=()=>{const [x,y]=b.dataset.d.split(',').map(Number);mv(x,y)});
+  $('#sbu').onclick=()=>{if(won||!hist.length)return;[pl,boxes,moves]=JSON.parse(hist.pop());upd()};
+  $('#sbr').onclick=()=>{if(!won)level()};
+  const svg=$('#sb');let p0=null;
+  svg.addEventListener('pointerdown',e=>{p0=[e.clientX,e.clientY];e.preventDefault()});
+  svg.addEventListener('pointerup',e=>{if(!p0)return;const dx=e.clientX-p0[0],dy=e.clientY-p0[1];p0=null;
+   if(Math.max(Math.abs(dx),Math.abs(dy))>18){Math.abs(dx)>Math.abs(dy)?mv(Math.sign(dx),0):mv(0,Math.sign(dy));return}
+   const m=svg.getScreenCTM();if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+   const c=[Math.floor(q.x/10),Math.floor(q.y/10)],ddx=c[0]-pl[0],ddy=c[1]-pl[1];
+   if(Math.abs(ddx)+Math.abs(ddy)==1)mv(ddx,ddy);
+   else if(ddx==0&&ddy)mv(0,Math.sign(ddy));else if(ddy==0&&ddx)mv(Math.sign(ddx),0)});
+  window._mzkey=e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&$('#sb')){e.preventDefault();mv(...d)}else if(e.key=='z'&&$('#sb'))$('#sbu').click()};
+  window._sbmv=mv;
+  upd();
  }
- show();
+ level();
 }
 
-
-const REG={g_river,g_path,g_match,g_maze,g_escape};
+const REG={g_river,g_path,g_match,g_maze,g_box};
 function init(){
  app=$('#app');
  document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.getAttribute('data-act');if(a==='home')home();else if(a==='fs')toggleFS();else if(a.startsWith('start:'))start(a.slice(6))});
